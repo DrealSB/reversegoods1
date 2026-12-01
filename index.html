@@ -42,6 +42,19 @@
     .rg-tracking-actions button { padding: 8px 14px; border: 1px solid #0b493b; border-radius: 6px; background: #fff; color: #0b493b; font-weight: 600; }
     #rg-tracking-manage { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
     #rg-tracking-panel[hidden], #rg-tracking-allow[hidden] { display: none !important; }
+
+    .hero .rg-pickup-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,470px); align-items: center; gap: clamp(28px,5vw,72px); }
+    .hero .rg-eyebrow { font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 750; color: var(--honey); margin: 0 0 18px; }
+    .rg-trust { display: flex; flex-wrap: wrap; gap: 8px 20px; color: #e4efe8; font-size: .9rem; margin-top: 22px; }
+    .rg-trust span::before { content: '✓'; color: var(--honey); margin-right: 7px; font-weight: bold; }
+    .rg-lead { min-width: 0; background: var(--paper); color: var(--ink); border-radius: 16px; padding: clamp(18px,3vw,28px); box-shadow: 0 12px 40px #052c2638; scroll-margin-top: 12px; }
+    .rg-lead h2 { font-size: clamp(1.8rem,3vw,2.45rem); }
+    .hero .rg-lead .rg-sub { color: #486055; font-size: .9rem; margin: 7px 0 15px; }
+    .hero .rg-lead .rg-fine { color: #52675b; font-size: .78rem; text-align: center; margin: 8px auto 0; max-width: none; }
+    .rg-lead iframe { width: 100%; border: 0; display: block; }
+    .rg-lead :focus-visible { outline-color: var(--rust); }
+    @media(max-width:900px) { .hero .rg-pickup-grid { grid-template-columns: minmax(0,1fr); max-width: 720px; gap: 26px; padding-block: 30px; } .hero-copy h1 { max-width: 18ch; } .hero-copy>p { margin:15px 0; } .rg-trust { margin-top:14px; } }
+    @media(max-width:420px) { .hero-copy .actions .btn { width:100%; justify-content:center; } }
   </style>
 </head>
 <body>
@@ -70,14 +83,22 @@
 
   <main id="main" tabindex="-1">
     <section class="hero">
-      <div class="wrap hero-content">
-        <div>
+      <div class="wrap hero-content rg-pickup-grid">
+        <div class="hero-copy">
+          <p class="rg-eyebrow">Local roots. Another life.</p>
           <h1>Free Porch Pickup <em>in King &amp; Pierce Counties</em></h1>
           <p>Have a full bag of clothes or a box of books ready to go? We collect approved, gently used items for free in select parts of Pierce County and southern King County, Washington.</p>
           <div class="actions">
             <a href="#request" class="btn">Request a Free Pickup</a>
             <a href="#routes">Check pickup areas</a>
           </div>
+          <div class="rg-trust"><span>Always free</span><span>One bag or box minimum</span><span>Local pickup</span></div>
+        </div>
+        <div class="rg-lead" id="request" tabindex="-1">
+          <h2>Let's get your stuff picked up.</h2>
+          <p class="rg-sub">A few quick details to get started. We'll text you to confirm.</p>
+          <iframe id="pickupForm" title="Reverse Goods free pickup request" height="820" allow="camera; fullscreen" src="https://tally.so/embed/RWx4Xv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"></iframe>
+          <p class="rg-fine">No fees or obligation. <a href="#privacy">Privacy</a> · <a href="https://tally.so/r/RWx4Xv">Form not loading? Open it here.</a></p>
         </div>
       </div>
     </section>
@@ -120,7 +141,7 @@
             <p>Black Diamond, Enumclaw, Buckley, South Prairie, Wilkeson, Carbonado</p>
           </article>
         </div>
-        <p class="route-review"><strong>Can’t find your area in the form?</strong> Select “Other area — request route review” and enter your address so we can check availability.</p>
+        <p class="route-review"><strong>Can’t find your area listed?</strong> Enter your ZIP code in the pickup form and we’ll check availability.</p>
       </div>
     </section>
 
@@ -144,8 +165,8 @@
       <div class="wrap">
         <h2>How porch pickup works</h2>
         <ol class="cols steps">
-          <li><h3>Send your photos</h3><p>Choose your area, describe your items and upload photos in the pickup form.</p></li>
-          <li><h3>Get your pickup window</h3><p>We’ll review your photos and use your preferred contact method to confirm what we can take and when we can come. A requested day isn’t a reservation.</p></li>
+          <li><h3>Send a quick request</h3><p>Share your first name, phone number, ZIP code, item types and quantity. Photos are optional at this stage.</p></li>
+          <li><h3>Get your pickup window</h3><p>We’ll text you to confirm photos, approved items, your pickup address and a time window. A request isn’t a reservation.</p></li>
           <li><h3>Set your items out</h3><p>After confirmation, bag or box your approved items, protect anything fragile and put it all at the agreed spot before your pickup window.</p></li>
         </ol>
         <a href="#request" class="btn">Request a Free Pickup</a>
@@ -167,23 +188,17 @@
       </div>
     </section>
 
-    <section id="request" class="request" tabindex="-1">
-      <div class="wrap">
-        <h2>Request a Free Pickup</h2>
-        <p>Have your photos ready. Choose your listed area or select “Other area — request route review.” We’ll contact you after reviewing your request. No appointment is booked until we confirm it.</p>
-        <p class="form-links"><a href="https://tally.so/r/RWx4Xv">Form not loading? Open the pickup form.</a> <a href="#privacy">How we use your information</a></p>
-        <iframe id="pickupForm" title="Reverse Goods free pickup request" height="1900" loading="lazy" allow="camera; microphone; fullscreen" src="https://tally.so/embed/RWx4Xv?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"></iframe>
+    <section class="request"><div class="wrap">
         <section id="privacy" class="privacy">
           <h3>Pickup request privacy notice</h3>
-          <p>Tally processes and stores the contact information, pickup address, item descriptions, photos and scheduling preferences you submit. Reverse Goods uses this information to review and respond to your request and coordinate an approved pickup.</p>
+          <p>Tally processes and stores your first name, mobile phone, ZIP code, item categories, quantity and any optional photos you submit. Reverse Goods uses this information to review your request and contact you by text to confirm photos, address and pickup arrangements.</p>
           <p>Submitting a request does not enroll you in marketing messages. Please keep financial details, ID documents, gate codes and other sensitive information out of photos and notes.</p>
           <h3>Optional advertising tracking</h3>
           <p>If you allow advertising tracking, Meta Pixel measures website visits and successful embedded pickup form submissions to help us understand Facebook and Instagram ad performance. Meta may receive cookie identifiers, IP address, browser or device details, page URLs and event names. Our tracking code does not send pickup form answers, contact details, addresses or photos. You can decline or change your preference at any time without affecting pickup eligibility. We honor Global Privacy Control for this tracking. Read <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.</p>
           <p><button type="button" id="rg-tracking-manage">Change advertising tracking preferences</button></p>
           <p>For access or deletion requests, email <a href="mailto:support@shopreversegoods.com">support@shopreversegoods.com</a>. Read <a href="https://tally.so/help/privacy-policy">Tally’s privacy policy</a>.</p>
         </section>
-      </div>
-    </section>
+      </div></section>
   </main>
 
   <footer id="contact">
